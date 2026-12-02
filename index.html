@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4faf7">
+<title>Proxy Clients · 2026.12</title>
+<meta name="description" content="代理客户端速查表：Windows / macOS（Apple 芯片 · Intel）/ Android / iOS 官方下载地址。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%230fb8a4'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white'%3E%E6%A2%AF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5faf8;--ink:#12332c;--sub:#5b7a72;--line:#e7f1ed;--teal:#0fb8a4;--radius:12px;
+    --win:#4a6fa5;--mac:#5c6b73;--ios:#2f76c9;--and:#1f9d6b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;color:var(--ink);font-size:13px;line-height:1.4;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:radial-gradient(760px 320px at 8% -6%,#d9f5ee 0%,transparent 62%),
+               radial-gradient(700px 320px at 94% -4%,#e2f0ff 0%,transparent 60%),#f5faf8;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .hero-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .hero-text{flex:1;min-width:0}
+  .hero-search{flex:0 0 252px}
+  .hero-search .search{width:100%;height:36px;border-radius:9px}
+
+  .hero{padding:24px 0 12px}
+  h1{margin:0 0 9px;font-size:clamp(25px,3.4vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:800}
+  .grad{background:linear-gradient(100deg,#0fb8a4 12%,#3fb7d8 58%,#4aa3f0 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin:0 0 9px;color:#4c6b64;font-size:14.5px;line-height:1.55;max-width:760px}
+  .lede strong{color:#0b8a77;font-weight:700}
+  .lede .sep{color:#cfe0db;margin:0 4px}
+  .lede .muted{color:#6b8680;font-size:12.5px}
+  .hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:11.5px;color:#5f7a73;letter-spacing:.01em}
+  .hmeta b{color:#0e7c6c;font-weight:700;font-variant-numeric:tabular-nums}
+  .hmeta i{font-style:normal;color:#d3e0dc}
+
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .search{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;height:30px}
+  .search:focus-within{border-color:#9fdfd2;box-shadow:0 0 0 3px rgba(15,184,164,.08)}
+  .search input:focus-visible{outline:none}
+  .search svg{opacity:.4;flex:none}
+  .search input{border:0;outline:0;background:none;width:100%;font:inherit;font-size:12px;color:var(--ink)}
+  .search input::placeholder{color:#a9bdb7}
+  .chip{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;color:#4e6f66;border-radius:9px;padding:5px 12px;font:inherit;font-size:15px;line-height:1.2;cursor:pointer;white-space:nowrap;transition:.14s}
+  .chip svg{width:14px;height:14px;margin-right:5px;flex:none;opacity:.9}
+  .chip[data-val="windows"] svg{color:#4a6fa5}
+  .chip[data-val="macos"] svg{color:#5c6b73}
+  .chip[data-val="android"] svg{color:#1f9d6b}
+  .chip[data-val="ios"] svg{color:#2f76c9}
+  .chip[aria-pressed="true"] svg{color:#fff}
+  .chip:hover{border-color:#b7e4da;color:#0e7c6c}
+  .chip:focus-visible{outline:2px solid #0fb8a4;outline-offset:2px}
+  .chip[aria-pressed="true"]{background:linear-gradient(120deg,#0fb8a4,#38bcd8);border-color:transparent;color:#fff;font-weight:600}
+  .spacer{flex:1}
+  .count{font-size:11.5px;color:#8aa39c;white-space:nowrap}
+  .count b{color:#0e7c6c}
+
+  .autohint{display:flex;align-items:center;gap:7px;font-size:11px;color:#557a70;background:#eef9f5;border:1px solid #d9efe8;border-radius:8px;padding:5px 9px;margin:8px 0 0}
+  .autohint[hidden]{display:none}
+  .autohint b{color:#0e7c6c}
+  .autohint button{border:0;background:none;color:#0e8b78;font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+  .autohint button:hover{color:#0a6a5c}
+  .table-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:8px 0 10px}
+  table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+  thead th{position:sticky;top:0;z-index:5;background:#f3faf7;font-size:10.5px;font-weight:600;letter-spacing:.05em;color:#6d8a83;text-align:left;padding:7px 8px;border-bottom:1px solid #e2efe9;white-space:nowrap}
+  thead th:first-child{border-top-left-radius:12px}
+  thead th:last-child{border-top-right-radius:12px}
+  tbody td{padding:5px 8px;border-bottom:1px solid #f0f7f4;vertical-align:middle;font-size:12px;overflow:hidden}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:last-child td:first-child{border-bottom-left-radius:12px}
+  tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
+  tbody tr:hover td{background:#f4fcf9}
+  tbody tr.dead td{opacity:.62}
+  .r{color:#a8bdb7;font-size:10.5px;font-variant-numeric:tabular-nums}
+  .nm{font-weight:650;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nm-link{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .14s,border-color .14s}
+  .nm-link:hover{color:#0a7a68;border-bottom-color:#8fded1}
+  .nm-link:focus-visible,.mname a:focus-visible{outline:2px solid #0fb8a4;outline-offset:2px;border-radius:2px}
+  .al{font-size:10.5px;color:#98ada7;margin-left:5px;font-weight:400;display:inline-block;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+  .pk{font-size:10.5px;color:#547a70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pk em{font-style:normal;color:#9db3ac}
+  .badge{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;line-height:1.6;white-space:nowrap}
+  .b-free{background:#e6f8f4;color:#06705f}
+  .b-paid{background:#fff4e2;color:#8b570b}
+  .b-dead{background:#eef1f0;color:#6b7f89}
+  .b-risk{background:#ffecec;color:#ad3b4c}
+  .b-new{background:#e8f2ff;color:#2767b0}
+  .ds{color:#5f7a73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+  .st{font-size:10.5px;color:#617b74;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .st i{font-style:normal;color:#3f8f7f;margin-right:1px}
+
+  .dls{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
+  .dl-main{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;line-height:1.7;padding:1px 7px;border-radius:5px;color:#fff;font-weight:700;white-space:nowrap;
+    background:linear-gradient(120deg,#0fb8a4,#38bcd8);box-shadow:0 4px 10px -6px rgba(15,184,164,.9);transition:filter .15s}
+  .dl-main:hover{filter:brightness(1.08)}
+  .dl-main:focus-visible{outline:2px solid #0b8a77;outline-offset:2px}
+  .dl-main svg{width:10px;height:10px;flex:none}
+  .dl-main svg.m1{width:18px;height:9px}
+  .dl-main svg.mintel{width:27px;height:11px}
+  .dl-alt{display:inline-flex;align-items:center;gap:3px;font-size:9px;line-height:1.5;padding:0 4px;border:1px solid #e2f0eb;border-radius:4px;
+    color:#5c7f76;background:#fdfefe;font-weight:600;white-space:nowrap;opacity:.45;
+    transition:opacity .18s,filter .18s,border-color .18s,color .18s;filter:saturate(.55)}
+  .dl-alt svg{width:8.5px;height:8.5px;flex:none}
+  .dl-alt svg.m1{width:14px;height:8px}
+  .dl-alt svg.mintel{width:21px;height:8.5px}
+  .dl-alt:hover{opacity:1;filter:none;color:#0a7a68;border-color:#9fdfd2;text-decoration:none}
+  .dl-alt:focus-visible{opacity:1;filter:none;outline:2px solid #0a7a68;outline-offset:2px;border-radius:3px}
+  tbody tr:hover .dl-alt,.mrow:hover .dl-alt{opacity:.9;filter:none;border-color:#cfe8e2}
+  @media (hover:none){.dl-alt{opacity:.7;filter:saturate(.7)}}
+  .none{font-size:10px;color:#b3c4bf}
+
+  .mlist{display:none;margin:6px 0 20px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mrow{padding:7px 10px;border-bottom:1px solid #f1f8f5;display:block}
+  .mrow:last-child{border-bottom:0}
+  .mrow.dead{opacity:.62}
+  .m1{display:flex;align-items:center;gap:5px}
+  .mrank{font-size:9.5px;color:#b0c4be;font-variant-numeric:tabular-nums;width:14px;flex:none}
+  .mname{font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mname a{color:inherit;text-decoration:none}
+  .mname a:active{color:#0b8a77}
+  .m2{font-size:10.5px;color:#637e77;margin:1px 0 0 19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m3{font-size:10.5px;color:#6b8680;margin:1px 0 4px 19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m4{margin-left:19px}
+  .empty[hidden]{display:none}
+  @media (min-width:1081px){#empty2{display:none}}
+  .empty b{display:block;color:#3f6b60;font-size:13px;margin-bottom:4px;font-weight:700}
+  .empty span{font-size:12px;color:#8aa39c}
+  .reset-btn{margin-left:6px;border:0;background:none;color:#0b8a77;font:inherit;font-size:12px;font-weight:700;
+    text-decoration:underline;cursor:pointer;padding:0}
+  .empty{padding:32px 16px;text-align:center;color:#8fa8a1;font-size:12px}
+
+  footer{border-top:1px solid var(--line);background:rgba(255,255,255,.6);padding:16px 0 26px;color:#5f7a73;font-size:11px}
+  footer .wrap{display:flex;flex-direction:column;gap:5px}
+  footer b{color:#5d8078}
+  footer code{font-size:10.5px;background:#eef7f3;padding:1px 4px;border-radius:3px}
+  footer a{color:#0e8b78;font-weight:600}
+  footer a:hover{text-decoration:underline}
+
+  @media (max-width:1080px){
+    .wrap{padding:0 12px}
+    .hero{padding:16px 0 8px}
+    .hero-inner{flex-direction:column;align-items:stretch;gap:10px}
+    .hero-search{flex:1 1 auto;width:100%;padding-top:0}
+    .hero-search .search{height:34px}
+    h1{font-size:25px}
+    .lede{font-size:13px;margin-bottom:8px}
+    .lede .muted{font-size:11.5px}
+    .lede .sep{display:none}
+    .hmeta{gap:0 7px;font-size:10.5px}
+    .toolbar{gap:5px;padding:8px 0 6px}
+    .search{height:34px}
+    .chip{padding:4px 10px;font-size:14px;border-radius:8px}
+    .chip svg{width:13px;height:13px;margin-right:4px}
+    .table-wrap{display:none}
+    .mlist{display:block}
+    .count{width:100%;text-align:right}
+    .autohint{font-size:10.5px;padding:4px 8px;margin:6px 0 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+    <h1>Proxy Clients <span class="grad">Cheat Sheet</span></h1>
+    <p class="lede">装好客户端，导入订阅地址<strong>就能用</strong>。<span class="sep">｜</span><span class="muted">macOS 分 Apple 芯片 / Intel 两版，iOS 直接跳 App Store。</span></p>
+    <div class="hmeta">
+      <span><b id="totalApps">24</b> 款客户端</span><i>·</i>
+      <span><b>4</b> 个平台</span><i>·</i>
+      <span>更新 <b>2026-12-02</b></span><i>·</i>
+      <span><b>零</b> 推广链接</span>
+    </div>
+    </div>
+    <div class="hero-search">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜索名称 / 内核 / 平台" autocomplete="off" aria-label="搜索软件">
+      </label>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div id="chips" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center"></div>
+    <span class="spacer"></span>
+    <span class="count">显示 <b id="shown">24</b> / <span id="totalCount">24</span></span>
+  </div>
+
+  <div class="autohint" id="autohint" hidden></div>
+
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width:32px"><col style="width:178px"><col style="width:160px"><col style="width:58px">
+        <col><col style="width:98px"><col style="width:306px">
+      </colgroup>
+      <thead><tr><th scope="col">#</th><th scope="col">名称</th><th scope="col">平台 · 内核</th><th scope="col">类型</th><th scope="col">简介</th><th scope="col">热度</th><th scope="col">下载</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden><b>没有匹配的软件</b><span>换个关键词，或者</span><button type="button" class="reset-btn" data-reset>显示全部</button></div>
+  </div>
+
+  <div class="mlist" id="mlist"></div>
+  <div class="empty" id="empty2" hidden><b>没有匹配的软件</b><span>换个关键词，或者</span><button type="button" class="reset-btn" data-reset>显示全部</button></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span><b>数据</b> GitHub REST API · iTunes Search API ｜ <b>更新</b> 2026-12-02 ｜ 热度列为 GitHub 星标数，无星标的显示 App Store 评分数量</span>
+  </div>
+</footer>
+
+<script>
+const PLAT={windows:'Windows',macos:'macOS',android:'Android',ios:'iOS'};
+const SHORT={windows:'Win',macos:'mac',android:'Android',ios:'iOS'};
+const CLS={windows:'win',macos:'mac',android:'and',ios:'ios'};
+const ICON={
+  macm:'<svg class="m1" viewBox="0 0 46 24" fill="currentColor" aria-hidden="true"><g transform="translate(0,1.6) scale(0.9)"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g><text x="22" y="18.6" font-size="15" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif">M1</text></svg>',
+  mintel:'<svg class="mintel" viewBox="0 0 58 24" fill="currentColor" aria-hidden="true"><g transform="translate(0,1.6) scale(0.9)"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></g><text x="23.2" y="18.2" font-size="13.6" font-weight="700" font-family="-apple-system,Segoe UI,Arial,sans-serif" letter-spacing="-.7">intel</text></svg>',
+  intel:'<svg class="intel" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.42 7.345v9.18h1.651v-9.18zM0 7.475v1.737h1.737V7.474zm9.78.352v6.053c0 .513.044.945.13 1.292.087.34.235.618.44.828.203.21.475.359.803.451.334.093.754.136 1.255.136h.216v-1.533c-.24 0-.445-.012-.593-.037a.672.672 0 0 1-.39-.173.693.693 0 0 1-.173-.377 4.002 4.002 0 0 1-.037-.606v-2.182h1.193v-1.416h-1.193V7.827zm-3.505 2.312c-.396 0-.76.08-1.082.241-.327.161-.6.384-.822.668l-.087.117v-.902H2.658v6.256h1.639v-3.214c.018-.588.16-1.02.433-1.299.29-.297.642-.445 1.044-.445.476 0 .841.149 1.082.433.235.284.359.686.359 1.2v3.324h1.663V12.97c.006-.89-.229-1.595-.686-2.09-.458-.495-1.1-.742-1.917-.742zm10.065.006a3.252 3.252 0 0 0-2.306.946c-.29.29-.525.637-.692 1.033a3.145 3.145 0 0 0-.254 1.273c0 .452.08.878.241 1.274.161.395.39.742.674 1.032.284.29.637.526 1.045.693.408.173.86.26 1.342.26 1.397 0 2.262-.637 2.782-1.23l-1.187-.904c-.248.297-.841.699-1.583.699-.464 0-.847-.105-1.138-.321a1.588 1.588 0 0 1-.593-.872l-.019-.056h4.915v-.587c0-.451-.08-.872-.235-1.267a3.393 3.393 0 0 0-.661-1.033 3.013 3.013 0 0 0-1.02-.692 3.345 3.345 0 0 0-1.311-.248zm-16.297.118v6.256h1.651v-6.256zm16.278 1.286c1.132 0 1.664.797 1.664 1.255l-3.32.006c0-.458.525-1.255 1.656-1.261zm7.073 3.814a.606.606 0 0 0-.606.606.606.606 0 0 0 .606.606.606.606 0 0 0 .606-.606.606.606 0 0 0-.606-.606zm-.008.105a.5.5 0 0 1 .002 0 .5.5 0 0 1 .5.501.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .498-.5zm-.233.155v.699h.13v-.285h.093l.173.285h.136l-.18-.297a.191.191 0 0 0 .118-.056c.03-.03.05-.074.05-.136 0-.068-.02-.117-.063-.154-.037-.038-.105-.056-.185-.056zm.13.099h.154c.019 0 .037.006.056.012a.064.064 0 0 1 .037.031c.013.013.012.031.012.056a.124.124 0 0 1-.012.055.164.164 0 0 1-.037.031c-.019.006-.037.013-.056.013h-.154Z"/></svg>',
+  windows:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l8-1.1v7.1H3V5.6zm9-1.2 9-1.2v8.4h-9V4.4zM3 12.6h8v7.1l-8-1.1v-6zm9 0h9v8.4l-9-1.2v-7.2z"/></svg>',
+  macos:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  ios:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  github:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+  android:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.341c-.551 0-.999-.449-.999-1s.448-.999.999-.999c.551 0 .999.448.999.999 0 .551-.448 1-.999 1m-11.046 0c-.551 0-.999-.449-.999-1s.448-.999.999-.999c.551 0 .999.448.999.999 0 .551-.448 1-.999 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.567.152l-2.023 3.503C15.59 8.244 13.853 7.851 12 7.851s-3.59.393-5.137 1.099L4.841 5.447a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.118-9.44"/></svg>'
+};
+let DATA=[{"n": "Clash Party", "a": "原 Mihomo Party", "p": ["windows", "macos"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "27426"}, "d": "界面现代、配置直观的 Mihomo 客户端，适合用不惯 Clash Verge 设置项的人。", "dl": {"windows": [["Win x64", "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-x64-setup.exe", "^clash-party-windows-.*-x64-setup\\.exe$"]], "macos": [["mac M", "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-arm64.pkg", "^clash-party-macos-.*-arm64\\.pkg$"], ["mac Intel", "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-x64.pkg", "^clash-party-macos-.*-x64\\.pkg$"]]}, "repo": "mihomo-party-org/clash-party"}, {"n": "Clash Verge Rev", "a": "Mihomo GUI", "p": ["windows", "macos"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "161934", "dl": "420 万"}, "d": "桌面端事实标准：TUN、规则分流、订阅管理齐全，Tauri + Rust 体积小、启动快。", "dl": {"windows": [["Win x64", "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64-setup.exe", "^Clash\\.Verge_.*_x64-setup\\.exe$"]], "macos": [["mac M", "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_aarch64.dmg", "^Clash\\.Verge_.*_aarch64\\.dmg$"], ["mac Intel", "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64.dmg", "^Clash\\.Verge_.*_x64\\.dmg$"]]}, "repo": "clash-verge-rev/clash-verge-rev"}, {"n": "FlClash", "a": "跨平台 · Material 3", "p": ["windows", "macos", "android"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "66880", "dl": "40.1 万"}, "d": "一套 UI 打通桌面与安卓，界面最现代，订阅与分流体验在同类里数一数二。", "dl": {"windows": [["Win x64", "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-windows-amd64-setup.exe", "windows-amd64-setup\\.exe$"]], "macos": [["mac M", "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-arm64.dmg", "macos-arm64\\.dmg$"], ["mac Intel", "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-amd64.dmg", "macos-amd64\\.dmg$"]], "android": [["APK arm64", "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-android-arm64.apk", "android-arm64\\.apk$"]]}, "repo": "concord-net/FlClash"}, {"n": "Clash Mi", "a": "Karing 同团队 · 免费", "p": ["windows", "macos", "android", "ios"], "k": "Mihomo", "tags": [["免费", "free"], ["新秀", "new"]], "s": {"stars": "10922", "dl": "31.3 万", "rating": "490"}, "d": "内置 Mihomo 内核，Clash yaml 直接导入。免费干净全平台，近两年增长最快的新秀。", "dl": {"windows": [["Win x64", "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_windows_x64.exe", "_windows_x64\\.exe$"]], "macos": [["mac 通用", "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_macos_universal.dmg", "_macos_universal\\.dmg$"]], "android": [["APK arm64", "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_android_arm64-v8a.apk", "_android_arm64-v8a\\.apk$"]], "ios": [["App Store", "https://apps.apple.com/us/app/id6744321968"]]}, "repo": "KaringX/clashmi"}, {"n": "Shadowrocket", "a": "小火箭", "p": ["ios"], "k": "多协议", "tags": [["付费 $2.99", "paid"]], "s": {"rating": "12,428"}, "d": "SS / VMess / VLESS / Trojan / WireGuard 全支持，教程最多、耗电最低，iPhone 默认首选。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id932747118"]]}}, {"n": "v2rayN", "a": "Xray / sing-box", "p": ["windows", "macos"], "k": "Xray", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "121910", "dl": "186 万"}, "d": "协议支持最全、排障资料最多。界面朴素但极稳，适合折腾与应急。", "dl": {"windows": [["Win x64", "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip", "^v2rayN-windows-64\\.zip$"]], "macos": [["mac M", "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-arm64.dmg", "^v2rayN-macos-arm64\\.dmg$"], ["mac Intel", "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-64.dmg", "^v2rayN-macos-64\\.dmg$"]]}, "repo": "2dust/v2rayN"}, {"n": "Karing", "a": "全平台 · 极简", "p": ["windows", "macos", "android", "ios"], "k": "Clash / sing-box", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "16453", "dl": "77.2 万", "rating": "713"}, "d": "粘订阅就能用，APK 分发量是所有安卓客户端里最大的。轻量、启动快，门槛最低。", "dl": {"windows": [["Win x64", "https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_windows_x64.exe", "_windows_x64\\.exe$"]], "macos": [["mac 通用", "https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_macos_universal.dmg", "_macos_universal\\.dmg$"]], "android": [["APK arm64", "https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_android_arm64-v8a.apk", "_android_arm64-v8a\\.apk$"]], "ios": [["App Store", "https://apps.apple.com/us/app/id6472431552"]]}, "repo": "KaringX/karing"}, {"n": "Hiddify", "a": "自动选路 · 全平台", "p": ["windows", "macos", "android", "ios"], "k": "sing-box / Xray", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "34687", "dl": "31.2 万", "rating": "1,034"}, "d": "一键连接、自动测速选路，多协议兼容好。适合完全不想研究配置的人。", "dl": {"windows": [["Win x64", "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe", "^Hiddify-Windows-Setup-x64\\.exe$"]], "macos": [["mac 通用", "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-MacOS.dmg", "^Hiddify-MacOS\\.dmg$"]], "android": [["APK 通用", "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Android-universal.apk", "^Hiddify-Android-universal\\.apk$"]], "ios": [["App Store", "https://apps.apple.com/us/app/id6596777532"]]}, "repo": "hiddify/hiddify-app"}, {"n": "v2rayNG", "a": "Xray · Android 老牌", "p": ["android"], "k": "Xray", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "66946", "dl": "58.9 万"}, "d": "安卓装机量最大的客户端，轻量省电，老设备友好。界面多年不变，但胜在稳定。", "dl": {"android": [["APK 通用", "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_universal.apk", "^v2rayNG_.*_universal\\.apk$"], ["Google Play", "https://play.google.com/store/apps/details?id=com.v2ray.ang"]]}, "repo": "2dust/v2rayNG"}, {"n": "Stash", "a": "Clash 兼容 · 苹果生态", "p": ["ios", "macos"], "k": "Mihomo", "tags": [["付费 $5.99", "paid"]], "s": {"rating": "1,278"}, "d": "把 Clash 的 yaml 原样搬到苹果设备，规则集和脚本能力强，一次购买 iOS/macOS 通用。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id1596063349"]], "macos": [["mac 通用", "https://apps.apple.com/us/app/id1596063349"]]}}, {"n": "Clash Nyanpasu", "a": "Verge 分叉 · 更新极勤", "p": ["windows", "macos"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "13354"}, "d": "从 Clash Verge 分叉出来的独立版本，功能跟进快，界面偏二次元风格。", "dl": {"windows": [["Win x64", "https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64-setup.exe", "^Clash\\.Nyanpasu_.*_x64-setup\\.exe$"]], "macos": [["mac M", "https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_aarch64.dmg", "^Clash\\.Nyanpasu_.*_aarch64\\.dmg$"], ["mac Intel", "https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64.dmg", "^Clash\\.Nyanpasu_.*_x64\\.dmg$"]]}, "repo": "libnyanpasu/clash-nyanpasu"}, {"n": "Happ", "a": "Xray 内核 · 免费", "p": ["windows", "macos", "android", "ios"], "k": "Xray", "tags": [["免费", "free"]], "s": {"rating": "22,322"}, "d": "机场最常推荐的免费客户端，粘分享链接即可。iOS 评分量 2.2 万，比小火箭还高。", "dl": {"windows": [["Win x64", "https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe"]], "macos": [["mac 通用", "https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg"]], "android": [["APK", "https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk"]], "ios": [["App Store", "https://apps.apple.com/us/app/id6504287215"]]}}, {"n": "Quantumult X", "a": "圈 X · 脚本天花板", "p": ["ios", "macos"], "k": "多协议", "tags": [["付费 $9.99", "paid"]], "s": {"rating": "1,662"}, "d": "JavaScript 引擎、重写、MITM 一应俱全，自动化上限最高；概念多、上手陡，更新偏慢。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id1443988620"]], "macos": [["mac 通用", "https://apps.apple.com/us/app/id1443988620"]]}}, {"n": "Clash Meta for Android", "a": "CMFA", "p": ["android"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "50629", "dl": "20.5 万"}, "d": "Clash 系安卓正统，策略组和规则分流最完整。门槛高于同类，适合要精细控制的人。", "dl": {"android": [["APK 通用", "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-universal-release.apk", "^cmfa-.*-universal-release\\.apk$"], ["Google Play", "https://play.google.com/store/apps/details?id=com.github.metacubex.clash.meta"]]}, "repo": "MetaCubeX/ClashMetaForAndroid"}, {"n": "v2rayU", "a": "Swift 原生 · macOS", "p": ["macos"], "k": "V2Ray", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "20205"}, "d": "Mac 上的老牌原生客户端，菜单栏常驻，仍在维护。V2Ray 系用户的稳妥选择。", "dl": {"macos": [["mac M", "https://github.com/yanue/V2rayU/releases/download/v5.4.1/V2rayU-arm64.dmg", "^V2rayU-arm64\\.dmg$"], ["mac Intel", "https://github.com/yanue/V2rayU/releases/download/v5.4.1/V2rayU-64.dmg", "^V2rayU-64\\.dmg$"]]}, "repo": "yanue/V2rayU"}, {"n": "Surge 6", "a": "专业级 · 网络工作站", "p": ["ios", "macos"], "k": "多协议", "tags": [["内购", "paid"]], "s": {"rating": "1,046"}, "d": "抓包、请求分析、仪表盘、调试工作流，开发者与网络工程师的工具，不是性价比选项。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id1442620678"]], "macos": [["mac 通用", "https://apps.apple.com/us/app/id1442620678"]]}}, {"n": "Sparkle", "a": "Mihomo GUI · Electron", "p": ["windows", "macos"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "8104"}, "d": "另一款 Mihomo 图形客户端，界面干净，更新稳定，常被拿来和 Mihomo Party 对比。", "dl": {"windows": [["Win x64", "https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-setup.exe", "^sparkle-windows-.*-x64-setup\\.exe$"]], "macos": [["mac M", "https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-macos-1.26.11-arm64.pkg", "^sparkle-macos-.*-arm64\\.pkg$"], ["mac Intel", "https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-macos-1.26.11-x64.pkg", "^sparkle-macos-.*-x64\\.pkg$"]]}, "repo": "xishang0128/sparkle"}, {"n": "ClashX Meta", "a": "原生菜单栏 · 轻量", "p": ["macos"], "k": "Mihomo", "tags": [["免费", "free"], ["开源", "new"]], "s": {"stars": "6391"}, "d": "ClashX 的维护分支，原生菜单栏体验，内存占用低；单个 zip 同时支持 Apple 芯片与 Intel。", "dl": {"macos": [["mac 通用", "https://github.com/MetaCubeX/ClashX.Meta/releases/latest/download/ClashX.Meta.zip"]]}, "home": "https://github.com/MetaCubeX/ClashX.Meta"}, {"n": "Loon", "a": "均衡型 · iOS", "p": ["ios"], "k": "多协议", "tags": [["付费 $7.99", "paid"]], "s": {"rating": "536"}, "d": "比小火箭多一点脚本和 MITM，又不像圈 X 那样重。长期用最不容易后悔的中间选择。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id1373567447"]]}}, {"n": "bowel", "a": "原生新秀 · 全平台", "p": ["windows", "macos", "android"], "k": "Mihomo", "tags": [["免费", "free"], ["新秀", "new"]], "s": {"stars": "1143"}, "d": "macOS 仅 Apple 芯片版，无 Intel 包；原生 Mihomo 客户端，轻量、启动快。", "dl": {"windows": [["Win x64", "https://github.com/21stware/bowel/releases/download/v0.4.12/bowel-setup-0.4.12-amd64.exe", "^bowel-setup-.*-amd64\\.exe$"]], "macos": [["mac M", "https://github.com/21stware/bowel/releases/download/v0.4.12/bowel-0.4.12-arm64.dmg", "^bowel-[0-9.]+-arm64\\.dmg$"]], "android": [["APK arm64", "https://github.com/21stware/bowel/releases/download/v0.4.12/bowel-0.4.12-android-arm64.apk", "^bowel-.*-android-arm64\\.apk$"]]}, "home": "https://github.com/21stware/bowel", "repo": "21stware/bowel"}, {"n": "Streisand", "a": "免费 · iOS", "p": ["ios"], "k": "多协议", "tags": [["免费", "free"]], "s": {"rating": "2,153"}, "d": "免费 iOS 客户端，支持常见订阅格式，适合先试水再决定要不要买小火箭。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id6450534064"]]}}, {"n": "Potatso", "a": "老牌 · iOS", "p": ["ios"], "k": "多协议", "tags": [["免费", "free"]], "s": {"rating": "6,413"}, "d": "iOS 上的老资格客户端，仍在更新。功能不算突出，胜在稳定与免费。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id1239860606"]]}}, {"n": "V2Box", "a": "装机量大 · 来源不透明", "p": ["ios"], "k": "V2Ray", "tags": [["免费", "free"], ["谨慎", "risk"]], "s": {"rating": "99,262"}, "d": "App Store 评分量 9.9 万，iOS 装机量最大之一。但开发方公开信息极少，隐私无法验证。", "dl": {"ios": [["App Store", "https://apps.apple.com/us/app/id6446814690"]]}}, {"n": "NekoBox", "a": "曾经常用的安卓神器", "p": ["android"], "k": "sing-box", "tags": [["停更", "dead"]], "s": {"stars": "23669"}, "d": "2026 年 2 月已归档停更，最后一版 1.4.2。仍可运行，但不再有安全更新，新装机不建议。", "dl": {"android": [["APK arm64", "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/download/1.4.2/NekoBox-1.4.2-arm64-v8a.apk", "^NekoBox-.*-arm64-v8a\\.apk$"], ["APK armv7", "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/download/1.4.2/NekoBox-1.4.2-armeabi-v7a.apk", "^NekoBox-.*-armeabi-v7a\\.apk$"]]}, "home": "https://github.com/MatsuriDayo/NekoBoxForAndroid"}];
+DATA.forEach(d=>{["macos","ios"].forEach(p=>{(d.dl&&d.dl[p]||[]).forEach(x=>{
+  if(x[1].includes("apps.apple.com")&&p==="macos"&&x[0]==="mac 通用")x[0]="Mac App Store";
+});});});
+
+const FILTERS=[['all','全部'],['windows','Windows'],['macos','macOS'],['android','Android'],['ios','iOS']];
+const PLATKEYS=['windows','macos','android','ios'];
+let state={q:'',f:'all'};
+
+const chipBox=document.getElementById('chips');
+function chips(){
+  chipBox.innerHTML=FILTERS.map(([v,l])=>
+    `<button class="chip" data-val="${v}" aria-pressed="${state.f===v}">${ICON[v]||''}${l}</button>`).join('');
+}
+chips();
+chipBox.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state.f=b.dataset.val;chips();render();hideHint();});
+
+const hintEl=document.getElementById('autohint');
+function hideHint(){hintEl.hidden=true;}
+function detectPlatform(){
+  const ua=navigator.userAgent||'';
+  const touchMac=navigator.maxTouchPoints>1&&/Macintosh/i.test(ua);
+  if(/iPhone|iPad|iPod/i.test(ua)||touchMac)return 'ios';
+  if(/Android/i.test(ua))return 'android';
+  if(/Windows/i.test(ua))return 'windows';
+  if(/Macintosh|Mac OS X/i.test(ua))return 'macos';
+  return 'all';
+}
+const auto=detectPlatform();
+if(auto!=='all'){
+  state.f=auto;chips();
+  hintEl.innerHTML=`已按当前设备显示 <b>${PLAT[auto]}</b> 客户端<button id="showAll">显示全部</button>`;
+  hintEl.hidden=false;
+  document.getElementById('showAll').addEventListener('click',()=>{state.f='all';chips();render();hideHint();});
+}
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();render();});
+
+function match(d){
+  if(PLATKEYS.includes(state.f)&&!d.p.includes(state.f))return false;
+  if(state.q){
+    const hay=(d.n+' '+d.a+' '+d.k+' '+d.d+' '+d.p.map(p=>PLAT[p]).join(' ')).toLowerCase();
+    if(!hay.includes(state.q))return false;
+  }
+  return true;
+}
+function nameHref(d){
+  if(d.home)return d.home;
+  if(d.repo)return 'https://github.com/'+d.repo;
+  const ios=d.dl&&d.dl.ios&&d.dl.ios[0];
+  return ios?ios[1]:null;
+}
+function nameHTML(d){
+  const u=nameHref(d);
+  if(!u)return d.n;
+  const tip=d.repo||d.home?'在 GitHub 打开':'打开 App Store';
+  return `<a class="nm-link" href="${u}" target="_blank" rel="noopener noreferrer" title="${tip} · ${d.n}">${d.n}</a>`;
+}
+function platText(d){return d.p.length>=4?'全平台':d.p.map(p=>SHORT[p]).join('·');}
+function badgeOf(d){
+  if(d.tags.some(t=>t[0]==='停更'))return ['停更','dead'];
+  if(d.tags.some(t=>t[0]==='谨慎'))return ['谨慎','risk'];
+  const p=d.tags.find(t=>t[0].startsWith('付费')||t[0]==='内购');
+  if(p)return [p[0].replace('付费 ',''),'paid'];
+  return ['免费','free'];
+}
+function statText(d){
+  if(d.s.stars)return d.s.stars+' stars';
+  if(d.s.rating)return String(d.s.rating).replace(/,/g,'')+' ratings';
+  return '—';
+}
+const BASE_ORDER=['windows','macos','ios','android'];
+function orderFor(){
+  const p=PLATKEYS.includes(state.f)?state.f:(auto!=='all'?auto:null);
+  return p?[p,...BASE_ORDER.filter(x=>x!==p)]:BASE_ORDER;
+}
+const PROXY='https://p.dlfrp.cn:10443/';
+const DIRECT=['https://apps.apple.com/','https://play.google.com/'];
+function wrap(u){
+  if(DIRECT.some(p=>u.indexOf(p)===0))return u;   // 商店链接一律直连
+  return u.indexOf('https://github.com/')===0?PROXY+u:u;
+}
+function fileOf(u){const a=u.split('/');return decodeURIComponent(a[a.length-1]||'');}
+function iconFor(p,label){
+  if(label.indexOf('Intel')>=0)return ICON.mintel;
+  if(label==='mac M')return ICON.macm;
+  return ICON[p]||'';
+}
+const DLICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.6 10.4 4.4 4.4 4.4-4.4"/><path d="M5 20h14"/></svg>';
+function dlChips(d){
+  const items=[];
+  orderFor().forEach(p=>{
+    (d.dl&&d.dl[p]||[]).forEach(([label,url])=>{
+      items.push(`<a class="${items.length?'dl-alt':'dl-main'}" href="${wrap(url)}" target="_blank" rel="noopener noreferrer" title="${PLAT[p]} · ${label} · ${fileOf(url)}">${iconFor(p,label)}<span>${label}</span></a>`);
+    });
+  });
+  if(!items.length&&d.fallback)items.push(`<a class="dl-main" href="${wrap(d.fallback)}" target="_blank" rel="noopener noreferrer">${ICON.github}<span>GitHub Releases</span></a>`);
+  if(!items.length)return '<span class="none">无可用下载</span>';
+  return `<div class="dls">${items.join('')}</div>`;
+}
+
+const CACHE_KEY='gh-latest-v1';
+function readCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'{}')}catch(e){return {}}}
+function writeCache(c){try{localStorage.setItem(CACHE_KEY,JSON.stringify(c))}catch(e){}}
+async function syncLatest(){
+  const cache=readCache(), now=Date.now();
+  if(cache.__blocked&&now<cache.__blocked)return;
+  const repos=[...new Set(DATA.map(d=>d.repo).filter(Boolean))];
+  const pending=repos.filter(r=>!(cache[r]&&now-cache[r].t<216e5));
+  const fresh={};
+  for(const r of pending){
+    try{
+      const H={Accept:'application/vnd.github+json'};
+      let j=null;
+      let res=await fetch('https://api.github.com/repos/'+r+'/releases/latest',{headers:H});
+      if(res.status===403||res.status===429){cache.__blocked=now+18e5;writeCache(cache);break;}
+      if(res.ok){j=await res.json();}
+      else if(res.status===404){
+        const r2=await fetch('https://api.github.com/repos/'+r+'/releases?per_page=1',{headers:H});
+        if(r2.status===403||r2.status===429){cache.__blocked=now+18e5;writeCache(cache);break;}
+        if(r2.ok){const arr=await r2.json(); j=Array.isArray(arr)?arr[0]:null;}
+      }
+      if(!j||!j.tag_name||!Array.isArray(j.assets)||!j.assets.length)continue;
+      fresh[r]={tag:j.tag_name,assets:j.assets.map(a=>a.name),t:Date.now()};
+    }catch(e){break;}
+  }
+  const all=Object.assign({},cache,fresh);
+  writeCache(all);
+  let changed=false;
+  DATA.forEach(d=>{
+    if(!d.repo||!all[d.repo])return;
+    const rel=all[d.repo];
+    Object.keys(d.dl||{}).forEach(p=>{
+      (d.dl[p]||[]).forEach(it=>{
+        if(it.length<3)return;
+        let re;try{re=new RegExp(it[2])}catch(e){return}
+        const hit=rel.assets.find(a=>re.test(a));
+        if(hit){
+          const u='https://github.com/'+d.repo+'/releases/download/'+rel.tag+'/'+hit;
+          if(u!==it[1]){it[1]=u;changed=true;}
+        }
+      });
+    });
+  });
+  if(changed)render();
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-reset]')){state.f='all';state.q='';document.getElementById('q').value='';chips();render();hideHint();}
+});
+function render(){
+  const list=DATA.filter(match);
+  const ta=document.getElementById('totalApps'), tc=document.getElementById('totalCount');
+  if(ta)ta.textContent=DATA.length;
+  if(tc)tc.textContent=DATA.length;
+  document.getElementById('shown').textContent=list.length;
+
+  document.getElementById('tbody').innerHTML=list.map((d,i)=>{
+    const dead=d.tags.some(t=>t[0]==='停更');
+    const [bt,bc]=badgeOf(d);
+    return `<tr class="${dead?'dead':''}">
+      <td class="r">${String(i+1).padStart(2,'0')}</td>
+      <td class="nm" title="${d.n} ${d.a}">${nameHTML(d)}${d.n.length>13?"":`<span class="al">${d.a}</span>`}</td>
+      <td class="pk" title="${d.p.map(p=>PLAT[p]).join(' / ')} · ${d.k}">${platText(d)} <em>· ${d.k}</em></td>
+      <td><span class="badge b-${bc}">${bt}</span></td>
+      <td class="ds" title="${d.d}">${d.d}</td>
+      <td class="st">${statText(d)}</td>
+      <td>${dlChips(d)}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('mlist').innerHTML=list.map((d,i)=>{
+    const dead=d.tags.some(t=>t[0]==='停更');
+    const [bt,bc]=badgeOf(d);
+    return `<div class="mrow${dead?' dead':''}">
+      <div class="m1"><span class="mrank">${String(i+1).padStart(2,'0')}</span><span class="mname">${nameHTML(d)}</span><span class="badge b-${bc}">${bt}</span></div>
+      <div class="m2">${platText(d)} · ${d.k} ｜ ${statText(d)}</div>
+      <div class="m3">${d.d}</div>
+      <div class="m4">${dlChips(d)}</div>
+    </div>`;
+  }).join('');
+
+  const none=list.length===0;
+  document.getElementById('empty').hidden=!none;
+  document.getElementById('empty2').hidden=!none;
+}
+render();
+syncLatest();
+</script>
+</body>
+</html>
